@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barra Violeta</title>
+<meta name="claude:search" content="Página web de un bar de cócteles, Barra Violeta: portada con foto real animada en WebGL, carta de cócteles que se vierten al hacer scroll, vaso 3D interactivo para mezclar tu propio trago, cocina, música en vivo y formulario de reserva. Títulos en tipografía fina color champán sobre fondo berenjena oscuro, con ámbar. Logotipo de copa de brandy. Una luz de neón sigue al cursor en la portada. También: landing de bar, coctelería, restaurante nocturno, Three.js y GSAP.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-20%20-4%20240%20240%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bvL%22%20x1%3D%2227%22%20y1%3D%2222%22%20x2%3D%22173%22%20y2%3D%22213%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23fff6e2%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f0d3a0%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d9a55f%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22bvA%22%20x1%3D%2260%22%20y1%3D%22108%22%20x2%3D%22130%22%20y2%3D%22164%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23ffc877%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d9782a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%22-20%22%20y%3D%22-4%22%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%2252%22%20fill%3D%22%2322112f%22/%3E%3Cpath%20d%3D%22M67%2022C45%2050%2027%2078%2027%20108C27%20147%2060%20173%20100%20173C140%20173%20173%20147%20173%20108C173%2078%20155%2050%20133%2022Z%22%20fill%3D%22none%22%20stroke%3D%22url%28%23bvL%29%22%20stroke-width%3D%224.4%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M97.4%20172H102.6C102.8%20192%20106%20203%20143%20208.5C146%20209%20146%20213%20143%20213H57C54%20213%2054%20209%2057%20208.5C94%20203%2097.2%20192%2097.4%20172Z%22%20fill%3D%22url%28%23bvL%29%22/%3E%3Cpath%20d%3D%22M37%20108H57L97.0%20163.0C62.5%20161.8%2037.0%20141.0%2037%20108ZM75%20108H133L103.5%20153.5ZM163%20108H138L107.0%20162.7C139.4%20160.2%20163.0%20139.8%20163%20108Z%22%20fill%3D%22url%28%23bvA%29%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Barra Violeta: la luz del local manda. Berenjena de fondo, títulos finos en champán con un halo tenue, ámbar de licor. */
+:root{color-scheme:dark;--bg:#140a1e;--panel:#22112f;--line:#46295c;--ink:#f8effc;--soft:#ccb6d8;--violet:#b65cff;--amber:#ffb65e;--drink:#c8642a;--gold:#f0d3a0;--display:Italiana,"Bodoni 72",Didot,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,fieldset{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0}
+h1,h2,h3{font-weight:400;line-height:1.1;text-wrap:balance}h1,h2{font-family:var(--display)}
+h2{font-size:clamp(40px,5vw,68px)}h3{font-size:22px;font-weight:500}
+/* Luz tenue de barra: marfil a champán, con halo de color (--g) */
+h2,.tube{--g:var(--violet);color:#fbeed8;text-shadow:0 0 .5em color-mix(in srgb,var(--g) 55%,transparent)}
+p{max-width:58ch;color:var(--soft)}img,canvas{display:block}a{color:inherit}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:0;border-radius:99px;font:600 16px/1 Jost,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:var(--amber);color:#2a1204;transition:background .2s,transform .2s}
+.btn:hover{background:#ffcb8a}.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(20,10,30,.45);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(248,239,252,.45)}.btn.ghost:hover{background:rgba(182,92,255,.35)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Logotipo: copa de brandy, el licor dibuja la V de Violeta -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bvL" x1="27" y1="22" x2="173" y2="213" gradientUnits="userSpaceOnUse"><stop stop-color="#fff6e2"/><stop offset=".55" stop-color="#f0d3a0"/><stop offset="1" stop-color="#d9a55f"/></linearGradient><linearGradient id="bvA" x1="60" y1="108" x2="130" y2="164" gradientUnits="userSpaceOnUse"><stop stop-color="#ffc877"/><stop offset="1" stop-color="#d9782a"/></linearGradient></defs><symbol id="logoH" viewBox="0 0 1162.96 232"><path d="M67 22C45 50 27 78 27 108C27 147 60 173 100 173C140 173 173 147 173 108C173 78 155 50 133 22Z" fill="none" stroke="url(#bvL)" stroke-width="4.4" stroke-linejoin="round"/><path d="M97.4 172H102.6C102.8 192 106 203 143 208.5C146 209 146 213 143 213H57C54 213 54 209 57 208.5C94 203 97.2 192 97.4 172Z" fill="url(#bvL)"/><path d="M37 108H57L97.0 163.0C62.5 161.8 37.0 141.0 37 108ZM75 108H133L103.5 153.5ZM163 108H138L107.0 162.7C139.4 160.2 163.0 139.8 163 108Z" fill="url(#bvA)"/><path d="M234.1 69.7Q247.6 68.8 257.9 68.8Q286.6 68.8 286.6 87.9Q286.6 95.1 282.4 100.3Q278.2 105.5 269 107.3Q277.9 108.4 283 112.6Q288.1 116.9 288.1 127.6Q288.1 150 259.4 150H234.1ZM243.7 148.8H259.4Q269.7 148.8 274.1 143.4Q278.4 138.1 278.4 126.9Q278.4 115.8 274 112.1Q269.6 108.4 260.9 108.1H243.7ZM257.9 70Q251.2 70 243.7 70.8V107H260.9Q277.3 106.3 277.3 88.2Q277.3 79.4 272.4 74.7Q267.5 70 257.9 70ZM306 150H304.6L339.3 68.8L340.6 68.2L369.8 150H359.9L350.9 124.5H317ZM335.7 81.3 317.5 123.3H350.5ZM390.4 69.7Q403.8 68.8 414.2 68.8Q442.8 68.8 442.8 87.9Q442.8 96.1 438.9 102.4Q434.9 108.8 425.3 110.9L448.5 150H437.7L415 111.6H400V150H390.4ZM414.2 70Q407.4 70 400 70.8V110.4H417.2Q433.5 109.7 433.5 88.2Q433.5 79.4 428.7 74.7Q423.8 70 414.2 70ZM469.1 69.7Q482.6 68.8 492.9 68.8Q521.5 68.8 521.5 87.9Q521.5 96.1 517.6 102.4Q513.7 108.8 504 110.9L527.2 150H516.4L493.7 111.6H478.7V150H469.1ZM492.9 70Q486.2 70 478.7 70.8V110.4H495.9Q512.3 109.7 512.3 88.2Q512.3 79.4 507.4 74.7Q502.5 70 492.9 70ZM544.6 150H543.2L577.9 68.8L579.1 68.2L608.4 150H598.5L589.5 124.5H555.6ZM574.3 81.3 556.1 123.3H589.1ZM727.3 68.8Q729.5 71 729.5 74.5Q729.5 77.4 728.2 80.4L698.5 150L697.3 150.6L668 68.8H677.9L702.1 137.5L726.8 80.4Q728.1 77.5 728.1 74.4Q728.1 71.2 726.4 69.5ZM750.1 70V68.8H770.7V70H765.1V148.8H770.7V150H750.1V148.8H755.4V70ZM793.7 111.4Q793.7 90.3 803.9 79.3Q814.2 68.3 830.3 68.3Q846.4 68.3 856 77.8Q865.6 87.4 865.6 108.2Q865.6 129.1 855.4 139.8Q845.2 150.5 828.1 150.5Q813.4 150.5 804 142Q799.1 137.6 796.4 129.8Q793.7 121.9 793.7 111.4ZM830 69.5Q818.3 69.5 810.8 79.9Q803.3 90.4 803.3 110.6Q803.3 130.7 810.4 140Q817.4 149.3 829.2 149.3Q841 149.3 848.5 138.8Q856 128.3 856 108.3Q856 88.3 848.8 78.9Q841.7 69.5 830 69.5ZM932.6 150H888.5V68.8H898.1V148.8H932.6ZM999.4 68.8V70H962.8V104.8H996.7V105.9H962.8V148.8H1001.9V150H953.2V68.8ZM1048.1 150H1038.5V70H1018.4V68.8H1068.3V70H1048.1ZM1085.7 150H1084.3L1119 68.8L1120.2 68.2L1149.5 150H1139.6L1130.6 124.5H1096.7ZM1115.4 81.3 1097.2 123.3H1130.2Z" fill="#f4dfb8" stroke="#f4dfb8" stroke-width="2.2"/></symbol><symbol id="logoV" viewBox="0 0 637.72 316"><g transform="translate(218.9 0)"><path d="M67 22C45 50 27 78 27 108C27 147 60 173 100 173C140 173 173 147 173 108C173 78 155 50 133 22Z" fill="none" stroke="url(#bvL)" stroke-width="4.4" stroke-linejoin="round"/><path d="M97.4 172H102.6C102.8 192 106 203 143 208.5C146 209 146 213 143 213H57C54 213 54 209 57 208.5C94 203 97.2 192 97.4 172Z" fill="url(#bvL)"/><path d="M37 108H57L97.0 163.0C62.5 161.8 37.0 141.0 37 108ZM75 108H133L103.5 153.5ZM163 108H138L107.0 162.7C139.4 160.2 163.0 139.8 163 108Z" fill="url(#bvA)"/></g><path d="M14.3 253.1Q21.5 252.6 27.1 252.6Q42.4 252.6 42.4 262.8Q42.4 266.7 40.1 269.4Q37.9 272.2 33 273.2Q37.7 273.7 40.4 276Q43.2 278.3 43.2 284Q43.2 296 27.9 296H14.3ZM19.5 295.4H27.9Q33.4 295.4 35.7 292.5Q38 289.6 38 283.7Q38 277.7 35.7 275.7Q33.3 273.7 28.7 273.6H19.5ZM27.1 253.2Q23.5 253.2 19.5 253.7V273H28.7Q37.4 272.6 37.4 263Q37.4 258.2 34.8 255.7Q32.2 253.2 27.1 253.2ZM62.9 296H62.2L80.7 252.6L81.4 252.3L97 296H91.8L86.9 282.4H68.8ZM78.8 259.3 69.1 281.7H86.8ZM118.2 253.1Q125.4 252.6 131 252.6Q146.3 252.6 146.3 262.8Q146.3 267.2 144.2 270.6Q142.1 274 136.9 275.1L149.3 296H143.5L131.4 275.5H123.4V296H118.2ZM131 253.2Q127.4 253.2 123.4 253.7V274.9H132.6Q141.3 274.5 141.3 263Q141.3 258.2 138.7 255.7Q136.1 253.2 131 253.2ZM170.5 253.1Q177.7 252.6 183.2 252.6Q198.5 252.6 198.5 262.8Q198.5 267.2 196.4 270.6Q194.3 274 189.2 275.1L201.6 296H195.8L183.7 275.5H175.7V296H170.5ZM183.2 253.2Q179.6 253.2 175.7 253.7V274.9H184.8Q193.6 274.5 193.6 263Q193.6 258.2 191 255.7Q188.4 253.2 183.2 253.2ZM221 296H220.3L238.8 252.6L239.5 252.3L255.1 296H249.9L245 282.4H226.9ZM236.9 259.3 227.2 281.7H244.8ZM339.1 252.6Q340.2 253.8 340.2 255.6Q340.2 257.2 339.6 258.8L323.7 296L323 296.3L307.4 252.6H312.7L325.6 289.3L338.8 258.8Q339.5 257.2 339.5 255.6Q339.5 253.9 338.6 253ZM361.4 253.2V252.6H372.5V253.2H369.4V295.4H372.5V296H361.4V295.4H364.3V253.2ZM394.9 275.4Q394.9 264.1 400.4 258.2Q405.9 252.4 414.5 252.4Q423.1 252.4 428.3 257.4Q433.4 262.5 433.4 273.7Q433.4 284.8 427.9 290.5Q422.5 296.2 413.3 296.2Q405.5 296.2 400.4 291.7Q397.8 289.4 396.4 285.2Q394.9 281 394.9 275.4ZM414.3 253Q408.1 253 404.1 258.6Q400.1 264.1 400.1 274.9Q400.1 285.7 403.9 290.7Q407.6 295.6 413.9 295.6Q420.2 295.6 424.2 290Q428.2 284.4 428.2 273.7Q428.2 263 424.4 258Q420.6 253 414.3 253ZM479.4 296H455.8V252.6H461V295.4H479.4ZM525.2 252.6V253.2H505.7V271.8H523.8V272.4H505.7V295.4H526.6V296H500.6V252.6ZM561.5 296H556.4V253.2H545.6V252.6H572.3V253.2H561.5ZM591.8 296H591L609.6 252.6L610.2 252.3L625.9 296H620.6L615.8 282.4H597.6ZM607.6 259.3 597.9 281.7H615.6Z" fill="#f4dfb8"/></symbol><symbol id="logoI" viewBox="0 0 200 232"><path d="M67 22C45 50 27 78 27 108C27 147 60 173 100 173C140 173 173 147 173 108C173 78 155 50 133 22Z" fill="none" stroke="url(#bvL)" stroke-width="4.4" stroke-linejoin="round"/><path d="M97.4 172H102.6C102.8 192 106 203 143 208.5C146 209 146 213 143 213H57C54 213 54 209 57 208.5C94 203 97.2 192 97.4 172Z" fill="url(#bvL)"/><path d="M37 108H57L97.0 163.0C62.5 161.8 37.0 141.0 37 108ZM75 108H133L103.5 153.5ZM163 108H138L107.0 162.7C139.4 160.2 163.0 139.8 163 108Z" fill="url(#bvA)"/></symbol></svg>
+
+<style>
+/* Apertura: la copa se dibuja, se llena de brandy y da paso a la portada. Solo CSS: nunca bloquea la página */
+.intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;pointer-events:none;background:radial-gradient(60% 60% at 50% 48%,#34154d,#140a1e);animation:iOut .6s 1.95s ease-in forwards}
+.intro svg{width:min(520px,76vw);height:auto;overflow:visible}
+.i1{stroke-dasharray:1;stroke-dashoffset:1;animation:iDraw .85s .1s cubic-bezier(.6,0,.2,1) forwards}
+.i2,.i4{opacity:0;animation:iIn .5s .75s forwards}.i4{animation-delay:1.05s}
+.i3{clip-path:inset(100% 0 0 0);animation:iFill .8s .85s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes iDraw{to{stroke-dashoffset:0}}@keyframes iIn{to{opacity:1}}@keyframes iFill{to{clip-path:inset(0)}}@keyframes iOut{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}}
+</style>
+<div class="intro" aria-hidden="true"><svg viewBox="0 0 637.72 316"><g transform="translate(218.9 0)"><path class="i1" pathLength="1" d="M67 22C45 50 27 78 27 108C27 147 60 173 100 173C140 173 173 147 173 108C173 78 155 50 133 22Z" fill="none" stroke="url(#bvL)" stroke-width="4.4" stroke-linejoin="round"/><path class="i2" d="M97.4 172H102.6C102.8 192 106 203 143 208.5C146 209 146 213 143 213H57C54 213 54 209 57 208.5C94 203 97.2 192 97.4 172Z" fill="url(#bvL)"/><path class="i3" d="M37 108H57L97.0 163.0C62.5 161.8 37.0 141.0 37 108ZM75 108H133L103.5 153.5ZM163 108H138L107.0 162.7C139.4 160.2 163.0 139.8 163 108Z" fill="url(#bvA)"/></g><path class="i4" d="M14.3 253.1Q21.5 252.6 27.1 252.6Q42.4 252.6 42.4 262.8Q42.4 266.7 40.1 269.4Q37.9 272.2 33 273.2Q37.7 273.7 40.4 276Q43.2 278.3 43.2 284Q43.2 296 27.9 296H14.3ZM19.5 295.4H27.9Q33.4 295.4 35.7 292.5Q38 289.6 38 283.7Q38 277.7 35.7 275.7Q33.3 273.7 28.7 273.6H19.5ZM27.1 253.2Q23.5 253.2 19.5 253.7V273H28.7Q37.4 272.6 37.4 263Q37.4 258.2 34.8 255.7Q32.2 253.2 27.1 253.2ZM62.9 296H62.2L80.7 252.6L81.4 252.3L97 296H91.8L86.9 282.4H68.8ZM78.8 259.3 69.1 281.7H86.8ZM118.2 253.1Q125.4 252.6 131 252.6Q146.3 252.6 146.3 262.8Q146.3 267.2 144.2 270.6Q142.1 274 136.9 275.1L149.3 296H143.5L131.4 275.5H123.4V296H118.2ZM131 253.2Q127.4 253.2 123.4 253.7V274.9H132.6Q141.3 274.5 141.3 263Q141.3 258.2 138.7 255.7Q136.1 253.2 131 253.2ZM170.5 253.1Q177.7 252.6 183.2 252.6Q198.5 252.6 198.5 262.8Q198.5 267.2 196.4 270.6Q194.3 274 189.2 275.1L201.6 296H195.8L183.7 275.5H175.7V296H170.5ZM183.2 253.2Q179.6 253.2 175.7 253.7V274.9H184.8Q193.6 274.5 193.6 263Q193.6 258.2 191 255.7Q188.4 253.2 183.2 253.2ZM221 296H220.3L238.8 252.6L239.5 252.3L255.1 296H249.9L245 282.4H226.9ZM236.9 259.3 227.2 281.7H244.8ZM339.1 252.6Q340.2 253.8 340.2 255.6Q340.2 257.2 339.6 258.8L323.7 296L323 296.3L307.4 252.6H312.7L325.6 289.3L338.8 258.8Q339.5 257.2 339.5 255.6Q339.5 253.9 338.6 253ZM361.4 253.2V252.6H372.5V253.2H369.4V295.4H372.5V296H361.4V295.4H364.3V253.2ZM394.9 275.4Q394.9 264.1 400.4 258.2Q405.9 252.4 414.5 252.4Q423.1 252.4 428.3 257.4Q433.4 262.5 433.4 273.7Q433.4 284.8 427.9 290.5Q422.5 296.2 413.3 296.2Q405.5 296.2 400.4 291.7Q397.8 289.4 396.4 285.2Q394.9 281 394.9 275.4ZM414.3 253Q408.1 253 404.1 258.6Q400.1 264.1 400.1 274.9Q400.1 285.7 403.9 290.7Q407.6 295.6 413.9 295.6Q420.2 295.6 424.2 290Q428.2 284.4 428.2 273.7Q428.2 263 424.4 258Q420.6 253 414.3 253ZM479.4 296H455.8V252.6H461V295.4H479.4ZM525.2 252.6V253.2H505.7V271.8H523.8V272.4H505.7V295.4H526.6V296H500.6V252.6ZM561.5 296H556.4V253.2H545.6V252.6H572.3V253.2H561.5ZM591.8 296H591L609.6 252.6L610.2 252.3L625.9 296H620.6L615.8 282.4H597.6ZM607.6 259.3 597.9 281.7H615.6Z" fill="#f4dfb8"/></svg></div>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}
+.nav.solid{background:rgba(20,10,30,.86);backdrop-filter:blur(14px)}
+.nav .wrap{display:flex;align-items:center;gap:30px;height:72px}
+.logo{margin-right:auto;border-radius:8px}.logo svg{display:block;height:50px;width:auto;filter:drop-shadow(0 0 12px rgba(182,92,255,.45))}@media(max-width:420px){.logo svg{height:42px}}
+.nav ul{display:flex;gap:28px}.nav li a{text-decoration:none;font-weight:500;font-size:16px;padding:12px 0;display:block}
+.nav li a:hover{color:var(--amber)}.nav .btn{min-height:44px;padding:0 20px}
+@media(max-width:860px){.nav ul{display:none}}
+.hero{position:relative;height:100svh;min-height:600px;overflow:clip;display:flex;align-items:flex-end;background:#0b0412}
+.hero>img,.hero>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 50%}
+.hero>canvas{opacity:0}.hero.gl>canvas{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,5,22,.86),rgba(14,5,22,.42) 42%,transparent 66%),linear-gradient(0deg,var(--bg),transparent 26%),linear-gradient(180deg,rgba(14,5,22,.6),transparent 20%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(36px,8.5vh,120px)}
+.hero h1{font-size:clamp(50px,min(8.3vw,13.5svh),124px);line-height:.98;margin-left:-.03em;filter:drop-shadow(0 0 22px rgba(182,92,255,.5)) drop-shadow(0 2px 10px rgba(14,5,22,.6))}
+.hero h1 span{display:block;width:max-content;padding:.04em .06em .08em 0;color:transparent;background:radial-gradient(circle 1.9em at var(--x,-999px) var(--y,-999px),#fff,#ff8fe0 38%,rgba(200,110,255,.75) 66%,transparent),linear-gradient(100deg,#fffaf0 10%,#f0d3a0 75%,#e6b877);-webkit-background-clip:text;background-clip:text}
+.hero p{margin:22px 0 32px;font-size:clamp(17px,1.4vw,20px);color:var(--ink);max-width:36ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+/* Luz del cursor: va encima de la sombra de la portada y no depende de WebGL */
+.lamp,.spark{position:absolute;left:0;top:0;z-index:1;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .35s;will-change:transform;mix-blend-mode:screen}
+.lamp{width:760px;height:760px;margin:-380px;background:radial-gradient(circle,rgba(255,92,205,.62),rgba(176,72,255,.34) 30%,rgba(70,150,255,.13) 52%,transparent 69%)}
+.spark{width:46px;height:46px;margin:-23px;z-index:3;border:1.5px solid #ffd9f4;box-shadow:0 0 14px #ff6fd0,inset 0 0 14px #b65cff}
+.spark i{position:absolute;inset:0;border-radius:50%;border:2px solid #ff9be4;opacity:0}.spark.hit i{animation:hit .7s ease-out}
+@keyframes hit{0%{opacity:1;transform:none}to{opacity:0;transform:scale(7)}}
+.hero.lit .lamp,.hero.lit .spark{opacity:1}@media(hover:none){.spark{display:none}}
+@media(max-width:700px){.lamp{width:460px;height:460px;margin:-230px}}
+@media(max-width:700px){.hero::after{background:linear-gradient(0deg,var(--bg) 6%,rgba(14,5,22,.82) 40%,transparent 68%),linear-gradient(180deg,rgba(14,5,22,.6),transparent 20%)}.hero .wrap{padding-bottom:44px}}
+</style>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Barra Violeta, inicio"><svg viewBox="0 0 1162.96 232" aria-hidden="true"><use href="#logoH"/></svg></a>
+  <nav aria-label="Principal"><ul>
+    <li><a href="#cocteles">Cócteles</a></li><li><a href="#mezcla">Mezcla el tuyo</a></li><li><a href="#cocina">Cocina</a></li><li><a href="#musica">Música</a></li>
+  </ul></nav>
+  <a class="btn" href="#reserva">Reservar</a>
+</div></header>
+
+<main>
+<section class="hero" id="inicio">
+  <img src="img/hero.jpg" alt="Bartender sirviendo licor ámbar en un vaso con hielo bajo luz violeta" fetchpriority="high">
+  <canvas id="heroGL" aria-hidden="true"></canvas>
+  <div class="lamp" id="lamp" aria-hidden="true"></div><div class="spark" id="spark" aria-hidden="true"><i></i></div>
+  <div class="wrap">
+    <h1 id="sign"><span>La barra se </span><span>enciende </span><span>a las seis</span></h1>
+    <p>Cócteles de la casa, cocina para compartir y música en vivo, de martes a domingo.</p>
+    <div class="acts"><a class="btn" href="#reserva">Reservar mesa</a><a class="btn ghost" href="#cocteles">Ver cócteles</a></div>
+  </div>
+</section>
+
+<style>
+.carta{position:relative;overflow:clip;background:var(--bg)}
+.carta::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 52%,var(--drink),transparent 72%);opacity:.38;transition:opacity .4s}
+.stage{position:relative;height:100svh;min-height:640px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,6vw,96px);align-items:center;padding-top:72px}
+.frame{position:relative;justify-self:center;height:min(80svh,820px);aspect-ratio:2/3;max-width:100%;border-radius:200px 200px 28px 28px;overflow:hidden;background:#0d0713}
+.frame img,.frame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame img{opacity:0;transition:opacity .5s}.frame img.on{opacity:1}.frame.gl img{visibility:hidden}.frame:not(.gl) canvas{display:none}
+.drinks{position:relative;display:grid;margin-top:34px}
+.drink{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .45s,visibility 0s .35s}
+.drink.on{visibility:visible;opacity:1;transform:none;transition-delay:.12s,.12s,0s}
+.drink h3{font:400 clamp(46px,6.2vw,92px)/1.02 var(--display)}
+.drink p{margin-top:20px;font-size:18px;color:var(--ink);max-width:40ch}
+.drink b{display:block;margin-top:18px;font-size:28px;font-weight:500;line-height:1;color:var(--amber)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.pick button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(248,239,252,.28);background:rgba(20,10,30,.4);color:var(--ink);font:500 15px/1 Jost,system-ui,sans-serif;cursor:pointer}
+.pick button:hover{border-color:var(--amber)}.pick button[aria-current=true]{background:var(--ink);color:#22112f;border-color:var(--ink)}
+.carta h2{font-size:clamp(24px,2.1vw,30px);color:var(--gold)}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:18px;padding:84px 0 22px}.frame{order:-1;height:100%;max-height:none}.drinks{margin-top:8px}.drink h3{font-size:44px}.drink p{font-size:16px;margin-top:8px;line-height:1.4}.drink b{margin-top:8px;font-size:24px}.pick{margin-top:14px;gap:6px}.pick button{padding:0 12px;font-size:14px}.carta h2{display:none}}
+</style>
+<section class="carta" id="cocteles"><div class="wrap stage" id="stage">
+  <div><h2>Cinco cócteles de la casa</h2><div class="drinks" id="drinks"></div><div class="pick" id="pick" role="group" aria-label="Elegir cóctel"></div></div>
+  <figure class="frame" id="frame"><canvas id="cartaGL" aria-hidden="true"></canvas></figure>
+</div></section>
+
+<style>
+.mix{padding:clamp(80px,11vw,150px) 0;background:linear-gradient(180deg,var(--bg),#2b1240 30%,#2b1240 70%,var(--bg))}
+.mix .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:center}
+.glass{position:relative;height:clamp(420px,68vh,680px);touch-action:pan-y;cursor:grab}.glass:active{cursor:grabbing}
+.glass canvas{width:100%;height:100%}
+.glass p{position:absolute;inset:auto 0 -14px;text-align:center;font-size:15px;margin:auto}
+.mix form{display:grid;gap:26px;margin-top:30px}
+.mix legend{font-weight:600;margin-bottom:10px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}.opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:14px;background:#3b1c55;font-weight:500}
+.opts i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.opts input:hover+span{background:#4b276b}.opts input:checked+span{background:var(--ink);color:#22112f}.opts input:focus-visible+span{outline:3px solid var(--amber);outline-offset:3px}
+.sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid #5a3378}
+.sum strong{display:block;font:400 32px/1.15 var(--display)}.sum em{font-style:normal;color:var(--amber);font-weight:500;font-size:22px}
+@media(max-width:860px){.mix .wrap{grid-template-columns:minmax(0,1fr)}.glass{height:420px}.mix h2,.mix .lead{order:-1}}
+</style>
+<section class="mix" id="mezcla"><div class="wrap">
+  <div class="glass" id="glass"><canvas id="mixGL" role="img" aria-label="Vaso 3D con el trago que estás mezclando"></canvas><p>Arrastra para girar el vaso</p></div>
+  <div>
+    <h2>Mezcla el tuyo</h2>
+    <p class="lead" style="margin-top:16px">Elige base, fruta y toque final. Lo dejamos anotado en tu reserva.</p>
+    <form id="mixForm">
+      <fieldset><legend>Base</legend><div class="opts" id="oBase"></div></fieldset>
+      <fieldset><legend>Fruta</legend><div class="opts" id="oFruta"></div></fieldset>
+      <fieldset><legend>Toque final</legend><div class="opts" id="oToque"></div></fieldset>
+      <div class="sum"><div aria-live="polite"><strong id="mixName" class="tube"></strong><em id="mixPrice"></em></div><button class="btn">Agregar a mi reserva</button></div>
+    </form>
+  </div>
+</div></section>
+
+<style>
+.food{padding:clamp(60px,8vw,110px) 0}
+.food .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:44px}
+.plates{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px 24px}
+.plates li{grid-column:span 5}.plates li:nth-child(4n+1),.plates li:nth-child(4n){grid-column:span 7}
+.plates figure{height:clamp(260px,33vw,440px);overflow:hidden;border-radius:26px;background:#0b0610}
+.plates img{width:100%;height:118%;object-fit:cover}
+.plates div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;margin-top:18px}
+.plates b{font-size:22px;font-weight:500;line-height:1.1;color:var(--amber)}.plates p{grid-column:1}
+@media(max-width:700px){.plates li,.plates li:nth-child(n){grid-column:1/-1}.plates{grid-template-columns:minmax(0,1fr)}.plates figure{height:250px}}
+</style>
+<section class="food" id="cocina"><div class="wrap">
+  <div class="head"><h2>Cocina hasta la medianoche</h2><p>Platos para comer con la mano y dejar en el centro de la mesa.</p></div>
+  <ul class="plates" id="plates"></ul>
+</div></section>
+
+<style>
+.music{position:relative;overflow:clip;min-height:100svh;display:grid;align-items:center;padding:110px 0;margin-top:40px;background:#1a0d33}
+.music>img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;object-position:30% 50%}
+.music::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(20,8,38,.94) 22%,rgba(20,8,38,.6) 46%,transparent 62%),linear-gradient(0deg,var(--bg),transparent 16%,transparent 88%,var(--bg))}
+.music .wrap{position:relative;z-index:1}
+.gigs{margin-left:auto;width:min(560px,100%)}
+.gigs ol{margin-top:30px}
+.gigs li{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(248,239,252,.2)}
+.gigs li>span{color:var(--soft)}.gigs h3{font-size:20px}
+.gigs .now{color:var(--amber);border-color:var(--amber)}.gigs .now>span{color:var(--amber)}
+@media(max-width:860px){.music>img{inset:0 0 auto;height:62%}.music{align-items:end;padding-top:46svh}.music::after{background:linear-gradient(0deg,var(--bg) 46%,rgba(20,8,38,.12) 66%,transparent 90%,var(--bg))}.gigs li{grid-template-columns:86px minmax(0,1fr) auto;gap:4px 12px}}
+</style>
+<section class="music" id="musica">
+  <img src="img/guitarra.jpg" alt="Guitarrista tocando en el escenario entre humo y luz violeta" loading="lazy">
+  <div class="wrap"><div class="gigs"><h2>Música en vivo, sin cover</h2><ol id="gigs"></ol></div></div>
+</section>
+
+<style>
+.book{padding:clamp(70px,9vw,130px) 0}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:34px;overflow:hidden;background:var(--panel)}
+.book .pic{position:relative;min-height:320px}.book .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 40%}
+.book .in{padding:clamp(26px,4.4vw,64px)}
+.book .mark{height:92px;width:auto;display:block;margin:0 0 18px -10px}
+.book form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px}
+.book label{display:grid;gap:7px;font-weight:500}.book .full{grid-column:1/-1}
+.book input,.book select,.book textarea{width:100%;min-height:50px;padding:12px 15px;border-radius:12px;border:1px solid #6d4589;background:#160b20;color:var(--ink);font:400 16px/1.4 Jost,system-ui,sans-serif}
+.book textarea{min-height:84px;resize:vertical}.book small{color:var(--amber);font-size:14px}
+.done{margin-top:28px;padding:24px;border-radius:18px;background:#160b20}.done pre{white-space:pre-wrap;font:inherit;color:var(--soft);margin:12px 0 18px}
+@media(max-width:860px){.book .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.book form{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px}footer p,footer li{color:var(--soft)}footer h3{font-size:18px;margin-bottom:12px}
+footer .logo{display:inline-block;margin-bottom:22px}footer .logo svg{height:170px;max-width:100%}footer .fine{margin-top:44px;font-size:14px;max-width:none}footer .fine a{text-underline-offset:3px}
+@media(max-width:700px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="book" id="reserva"><div class="wrap">
+  <div class="pic"><img src="img/neon.jpg" alt="Copa de martini de neón azul en la ventana de un bar de noche" loading="lazy"></div>
+  <div class="in">
+    <svg class="mark" viewBox="0 0 200 232" aria-hidden="true"><use href="#logoI"/></svg>
+    <h2>Reserva tu mesa</h2>
+    <form id="bookForm" novalidate>
+      <label class="full" for="bName">Nombre<input id="bName" autocomplete="name"><small id="eName" hidden>Escribe el nombre de la reserva.</small></label>
+      <label for="bDate">Fecha<input id="bDate" type="date"><small id="eDate" hidden></small></label>
+      <label for="bTime">Hora<select id="bTime"></select></label>
+      <label class="full" for="bPeople">Personas<select id="bPeople"></select></label>
+      <label class="full" for="bNote">Algo que debamos saber<textarea id="bNote" placeholder="Alergias, cumpleaños, trago que quieres probar"></textarea></label>
+      <button class="btn full">Preparar reserva</button>
+    </form>
+    <div class="done" id="done" hidden tabindex="-1"><h3>Tu reserva está lista para enviar</h3><pre id="msg"></pre><div class="acts"><button class="btn" id="copy" type="button">Copiar mensaje</button><a class="btn ghost" id="wa" hidden>Enviar por WhatsApp</a></div></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="#inicio" aria-label="Barra Violeta, inicio"><svg viewBox="0 0 637.72 316" aria-hidden="true"><use href="#logoV"/></svg></a><p>Solo para mayores de 18 años. Si vas a tomar, no conduzcas.</p></div>
+    <div><h3>Horario</h3><ul><li>Martes a jueves, 18:00 a 00:00</li><li>Viernes y sábado, 18:00 a 02:00</li><li>Domingo, 18:00 a 23:00</li></ul></div>
+    <div><h3>Visítanos</h3><ul><li>Dirección por definir</li><li>Teléfono por definir</li></ul></div>
+  </div>
+  <p class="fine">Nombre, carta, precios, horarios y programación son de muestra. Fotos de <a href="https://unsplash.com/license">Unsplash</a>: Louis Hansel, Jahanzeb Ahsan, Dominik Kempf, Line Tscherning (LikeMeat), Ghaly Wedinly, Michael Navarro, Ethan Smith, Alexandra Leru, Timur Garifov, alexanderafan y Brandee Taylor.</p>
+</div></footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/three.min.js"></script>
+<script>
+{
+/* ---------- Datos: edita aquí la carta ---------- */
+const WHATSAPP = ''; // número con código de país, solo dígitos. Vacío: se oculta el botón
+const DRINKS = [
+  {n:'Sour de la casa', d:'Whisky, limón, clara de huevo y una rodaja de naranja tostada.', p:9, c:'#b0521f', g:'#ff8a3d', img:'c1', alt:'Whisky sour con espuma y naranja sobre madera'},
+  {n:'Spritz naranja', d:'Aperitivo amargo, espumante y soda en copa ancha, muy frío.', p:8, c:'#d8431c', g:'#ff5a36', img:'c2', alt:'Copa ancha con spritz naranja y condensación'},
+  {n:'Humo y canela', d:'Ron dorado, cítricos y hierbabuena. La canela llega encendida.', p:10, c:'#c98a0c', g:'#ffc02e', img:'c3', alt:'Cóctel amarillo con canela humeante y menta'},
+  {n:'Laguna azul', d:'Vodka, curaçao azul y limón, con piña y cereza.', p:8, c:'#0f7fae', g:'#3fc8ff', img:'c4', alt:'Vaso alto con cóctel azul, cereza, menta y piña'},
+  {n:'Martini seco', d:'Gin, vermut seco y tres aceitunas. Nada más.', p:9, c:'#8a4a9e', g:'#d17bff', img:'c5', alt:'Martini con aceitunas bajo un haz de luz'}
+];
+const PLATES = [
+  {n:'La alta', d:'Hamburguesa con aros de cebolla, pepinillo y salsa de la casa.', p:9.5, img:'burger', alt:'Hamburguesa alta con aros de cebolla y lechuga', pos:'50% 50%'},
+  {n:'Arepa de medianoche', d:'Carne mechada, fréjol negro, maduro frito, queso y aguacate.', p:7.5, img:'arepa', alt:'Arepa rellena con aguacate y maduro en plato negro', pos:'48% 60%'},
+  {n:'Pollo crocante', d:'En pan oscuro, con col morada y mostaza dulce.', p:8, img:'pollo', alt:'Sánduche de pollo frito con col morada', pos:'42% 40%'},
+  {n:'Queso y cebolla', d:'Queso fundido, cebolla caramelizada y papas a la francesa.', p:9, img:'queso', alt:'Hamburguesa con queso fundido y papas fritas', pos:'55% 60%'}
+];
+const GIGS = [ // d: 0 domingo … 6 sábado
+  {d:2,day:'Martes',n:'Jazz en trío',h:'20:00'},{d:3,day:'Miércoles',n:'Micrófono abierto',h:'20:30'},{d:4,day:'Jueves',n:'Boleros y pasillos',h:'21:00'},
+  {d:5,day:'Viernes',n:'Rock en español',h:'22:00'},{d:6,day:'Sábado',n:'DJ de la casa',h:'22:30'},{d:0,day:'Domingo',n:'Guitarra acústica',h:'19:00'}
+];
+const BASE = [{n:'Ron',c:'#c26a1c',p:7},{n:'Gin',c:'#cfe4ee',p:8},{n:'Whisky',c:'#a5400f',p:9},{n:'Sin alcohol',c:'#ffd9c4',p:5}];
+const FRUTA = [{n:'maracuyá',c:'#ffb10a'},{n:'mora',c:'#a30f4e'},{n:'naranjilla',c:'#8fc21a'},{n:'flor de Jamaica',c:'#f0203c'}];
+const TOQUE = [{n:'Naranja',c:'#ff8a1f'},{n:'Limón',c:'#b7dc2c'},{n:'Cereza',c:'#d3122b'}];
+
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const usd = v => '$' + v.toFixed(2);
+
+/* ---------- Contenido ---------- */
+$('drinks').innerHTML = DRINKS.map(d=>`<article class="drink"><h3 class="tube" style="--g:${d.g}">${d.n}</h3><p>${d.d}</p><b>${usd(d.p)}</b></article>`).join('');
+$('pick').innerHTML = DRINKS.map((d,i)=>`<button type="button" data-i="${i}">${d.n}</button>`).join('');
+$('frame').insertAdjacentHTML('afterbegin', DRINKS.map(d=>`<img src="img/${d.img}.jpg" alt="${d.alt}">`).join(''));
+$('plates').innerHTML = PLATES.map(p=>`<li><figure><img src="img/${p.img}.jpg" alt="${p.alt}" style="object-position:${p.pos}" loading="lazy"></figure><div><h3>${p.n}</h3><b>${usd(p.p)}</b><p>${p.d}</p></div></li>`).join('');
+const today = new Date().getDay();
+$('gigs').innerHTML = GIGS.map(g=>`<li class="${g.d===today?'now':''}"><span>${g.d===today?'Hoy':g.day}</span><h3>${g.n}</h3><span>${g.h}</span></li>`).join('');
+const opts = (el,name,list,sel) => $(el).innerHTML = list.map((o,i)=>`<label><input type="radio" id="${name}${i}" name="${name}" value="${i}" ${i===sel?'checked':''}><span style="--c:${o.c}"><i></i>${o.n[0].toUpperCase()+o.n.slice(1)}</span></label>`).join('');
+opts('oBase','base',BASE,0); opts('oFruta','fruta',FRUTA,1); opts('oToque','toque',TOQUE,0);
+
+addEventListener('scroll',()=>$('nav').classList.toggle('solid',scrollY>60),{passive:true});
+
+/* ---------- Portada: luz que sigue al cursor (sin librerías) ---------- */
+{
+  const hero=$('inicio'), lines=[...hero.querySelectorAll('h1 span')], to={x:0,y:0}, at={x:0,y:0}; let raf=0;
+  const paint=()=>{
+    $('lamp').style.transform=`translate(${at.x}px,${at.y}px)`; $('spark').style.transform=`translate(${to.x}px,${to.y}px)`;
+    const h=hero.getBoundingClientRect();
+    lines.forEach(l=>{const b=l.getBoundingClientRect();l.style.setProperty('--x',at.x+h.left-b.left+'px');l.style.setProperty('--y',at.y+h.top-b.top+'px');});
+  };
+  const step=()=>{ at.x+=(to.x-at.x)*.16; at.y+=(to.y-at.y)*.16; paint(); raf=Math.hypot(to.x-at.x,to.y-at.y)>.3?requestAnimationFrame(step):0; };
+  hero.addEventListener('pointermove',e=>{ const b=hero.getBoundingClientRect(); to.x=e.clientX-b.left; to.y=e.clientY-b.top;
+    if(calm||!hero.classList.contains('lit')) Object.assign(at,to);
+    hero.classList.add('lit'); if(calm) paint(); else if(!raf) raf=requestAnimationFrame(step); });
+  const off=()=>{ hero.classList.remove('lit'); lines.forEach(l=>l.style.setProperty('--x','-999px')); };
+  hero.addEventListener('pointerleave',off); hero.addEventListener('pointercancel',off);
+  hero.addEventListener('pointerdown',()=>{ const k=$('spark'); k.classList.remove('hit'); void k.offsetWidth; k.classList.add('hit'); });
+}
+
+/* ---------- Reserva ---------- */
+const pad=n=>String(n).padStart(2,'0'), iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+$('bDate').min = iso(new Date());
+$('bTime').innerHTML = ['18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00'].map(t=>`<option ${t==='20:00'?'selected':''}>${t}</option>`).join('');
+$('bPeople').innerHTML = Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i===1?'selected':''}>${i+1} ${i?'personas':'persona'}</option>`).join('');
+$('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('bName').value.trim(), date=$('bDate').value, d=date&&new Date(date+'T12:00');
+  const err = !date?'Elige una fecha.':date<iso(new Date())?'Esa fecha ya pasó. Elige otra.':d.getDay()===1?'Los lunes cerramos. Elige otro día.':'';
+  $('eName').hidden=!!name; $('eDate').hidden=!err; $('eDate').textContent=err;
+  $('bName').setAttribute('aria-invalid',!name); $('bDate').setAttribute('aria-invalid',!!err);
+  if(!name||err){ $(name?'bDate':'bName').focus(); return; }
+  const n=$('bPeople').value, note=$('bNote').value.trim();
+  const msg=`Hola, quiero reservar en Barra Violeta.\nNombre: ${name}\nFecha: ${d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}\nHora: ${$('bTime').value}\nPersonas: ${n}${note?'\nNota: '+note:''}`;
+  $('msg').textContent=msg; $('done').hidden=false; $('copy').textContent='Copiar mensaje';
+  if(WHATSAPP){ $('wa').hidden=false; $('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`; }
+  $('done').focus({preventScroll:true}); $('done').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
+  window.ScrollTrigger?.refresh();
+});
+$('copy').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText($('msg').textContent); $('copy').textContent='Mensaje copiado'; }catch{ $('copy').textContent='Selecciona el texto y cópialo'; } });
+
+/* ---------- Mezcla: estado ---------- */
+const pickOf = (n,l) => l[+document.querySelector(`input[name=${n}]:checked`).value];
+const mix = () => ({b:pickOf('base',BASE),f:pickOf('fruta',FRUTA),t:pickOf('toque',TOQUE)});
+function label(){ const m=mix(); $('mixName').textContent=`${m.b.n} con ${m.f.n}`; $('mixPrice').textContent=usd(m.b.p); return m; }
+label();
+$('mixForm').addEventListener('submit',e=>{
+  e.preventDefault(); const m=mix(), line=`Trago: ${m.b.n} con ${m.f.n}, toque de ${m.t.n.toLowerCase()}`;
+  const rest=$('bNote').value.split('\n').filter(l=>l&&!l.startsWith('Trago:'));
+  $('bNote').value=[line,...rest].join('\n'); $('bNote').dispatchEvent(new Event('input',{bubbles:true}));
+  $('reserva').scrollIntoView({behavior:calm?'auto':'smooth'});
+});
+
+/* ---------- Carta: cambio de cóctel ---------- */
+const arts=[...document.querySelectorAll('.drink')], pics=[...$('frame').querySelectorAll('img')], picks=[...$('pick').children];
+let cur=-1; const carta={v:0};
+function show(i){ if(i===cur) return; cur=i;
+  [arts,pics].forEach(l=>l.forEach((el,k)=>el.classList.toggle('on',k===i)));
+  picks.forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  document.querySelector('.carta').style.setProperty('--drink',DRINKS[i].c);
+}
+show(0);
+
+const G=window.gsap, ST=window.ScrollTrigger; let pinST=null;
+if(G&&ST) G.registerPlugin(ST);
+if(G&&ST&&!calm){
+  // Fijamos la carta: cada tramo de scroll vierte el siguiente cóctel
+  const tw=G.to(carta,{v:DRINKS.length-1,ease:'none',scrollTrigger:{trigger:'#cocteles',start:'top top',end:()=>'+='+innerHeight*3.2,pin:true,scrub:.6,snap:{snapTo:1/(DRINKS.length-1),duration:{min:.2,max:.6},ease:'power2.inOut'}},onUpdate:()=>show(Math.round(carta.v))});
+  pinST=tw.scrollTrigger;
+  document.querySelectorAll('.plates img').forEach(im=>G.fromTo(im,{yPercent:-15},{yPercent:0,ease:'none',scrollTrigger:{trigger:im.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
+  if(innerWidth>860) G.fromTo('.music>img',{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:'.music',start:'top bottom',end:'bottom top',scrub:true}});
+  G.to('.hero .wrap',{yPercent:-18,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'25% top',end:'85% top',scrub:true}});
+}
+$('pick').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i;
+  if(pinST) scrollTo({top:pinST.start+(pinST.end-pinST.start)*i/(DRINKS.length-1),behavior:'smooth'});
+  else { carta.v=i; show(i); carta.draw?.(); }
+});
+
+/* ---------- WebGL ---------- */
+const NOISE=`float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){return ns(p)*.55+ns(p*2.1+7.)*.3+ns(p*4.3+3.)*.15;}
+vec2 cover(vec2 uv,float view,float img,vec2 foc){vec2 s=view>img?vec2(1.,img/view):vec2(view/img,1.);return uv*s+foc*(1.-s);}`;
+const VERT='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const T=window.THREE;
+// Las fotos se leen como blob para que WebGL pueda usarlas en cualquier marco
+async function tex(name){
+  const r=await fetch(`img/${name}.jpg`); if(!r.ok) throw Error(name);
+  const im=new Image(); im.src=URL.createObjectURL(await r.blob()); await im.decode();
+  const t=new T.Texture(im); t.generateMipmaps=false; t.minFilter=T.LinearFilter; t.needsUpdate=true; t.ratio=im.width/im.height; return t;
+}
+function view(canvas,draw,resize){ // dibuja solo cuando el lienzo está a la vista
+  const r=new T.WebGLRenderer({canvas,antialias:true,alpha:true}); r.setPixelRatio(Math.min(devicePixelRatio,2));
+  let on=false,raf=0,last=0;
+  const size=()=>{const b=canvas.parentNode.getBoundingClientRect(); if(!b.width||!b.height) return; r.setSize(b.width,b.height,false); resize(b.width,b.height); if(calm) draw(r,0,0);};
+  const loop=t=>{ if(!on) return; const dt=Math.min((t-last)/1000,.05); last=t; draw(r,t/1000,dt); raf=requestAnimationFrame(loop); };
+  new ResizeObserver(size).observe(canvas.parentNode); size();
+  new IntersectionObserver(([e])=>{ const v=e.isIntersecting; if(calm){ if(v) draw(r,0,0); return; } if(v&&!on){on=true;last=performance.now();raf=requestAnimationFrame(loop);} if(!v){on=false;cancelAnimationFrame(raf);} }).observe(canvas);
+  return {r,once:()=>draw(r,0,0)};
+}
+const flat=(frag,uniforms)=>{ const s=new T.Scene(), c=new T.Camera(), m=new T.ShaderMaterial({vertexShader:VERT,fragmentShader:NOISE+frag,uniforms,depthTest:false,transparent:true}); const q=new T.Mesh(new T.PlaneGeometry(2,2),m); q.frustumCulled=false; s.add(q); return {s,c,u:m.uniforms}; };
+
+/* Portada: la foto se enciende, la barra refleja y el puntero deja ondas en el licor */
+async function heroScene(){
+  const t=await tex('hero'), N=8, rip=Array.from({length:N},()=>new T.Vector4(0,0,-99,0)); let k=0,lx=0,ly=0;
+  const f=flat(`varying vec2 vUv;uniform sampler2D t;uniform float time,view,img,on,out_;uniform vec2 foc,ptr;uniform vec4 rip[${N}];uniform vec3 lit;
+  void main(){vec2 uv=vUv;vec2 d=vec2(0.);float gl=0.;
+    for(int i=0;i<${N};i++){float a=time-rip[i].z;if(a>0.&&a<2.4){vec2 v=(uv-rip[i].xy)*vec2(view,1.);float r=length(v),w=r-a*.34;float e=exp(-w*w*620.)*exp(-a*1.7)*rip[i].w;d+=v/max(r,.001)*e*.03;gl+=e;}}
+    vec2 p=cover(uv-d,view,img,foc);
+    float bar=smoothstep(.27,.05,p.y+(p.x-.5)*-.1);
+    p.x+=bar*(fbm(vec2(p.x*7.,p.y*26.-time*.35))-.5)*.022;
+    p+=ptr*vec2(.006,.004)*smoothstep(.2,.9,p.y);
+    vec2 g=(p-vec2(.507,.385))*vec2(1.,1.5);float liq=smoothstep(.075,.02,length(g));
+    p+=liq*(vec2(fbm(p*34.+time*.7),fbm(p*34.-time*.6))-.48)*.013;
+    vec3 c=texture2D(t,p).rgb;
+    float bokeh=smoothstep(.45,1.,c.r)*smoothstep(.62,.72,p.x)*step(.6,p.y);
+    c*=1.+bokeh*.35*sin(time*1.4+p.x*60.);
+    c+=c*liq*.35*sin(time*2.+p.x*40.);
+    vec2 lp=(uv-lit.xy)*vec2(view,1.);float L=exp(-dot(lp,lp)*11.)*lit.z;
+    vec3 neon=mix(vec3(1.,.28,.74),vec3(.3,.8,1.),.5+.5*sin(time*.9+lp.x*5.+lp.y*3.));
+    c+=(c*neon*L*.7+neon*(L*.05+min(gl,1.4)*.26))*(1.-clamp(c,0.,1.)*.8);
+    c=mix(c*vec3(.1,.05,.16),c,on);
+    float n=fbm(uv*vec2(view,1.)*3.4),m=smoothstep(out_*1.5-.3,out_*1.5,n+uv.y*.5+.02);
+    c+=vec3(.7,.25,1.)*m*(1.-m)*2.*step(.01,out_);
+    gl_FragColor=vec4(c,mix(1.,m,step(.01,out_)));}`,
+  {t:{value:t},time:{value:0},view:{value:1},img:{value:t.ratio},on:{value:calm?1:0},out_:{value:0},foc:{value:new T.Vector2(.53,.5)},ptr:{value:new T.Vector2()},rip:{value:rip},lit:{value:new T.Vector3(.7,.5,0)}});
+  const u=f.u, goal=new T.Vector2(), lamp=new T.Vector3(.7,.5,0); let clock=0;
+  const V=view($('heroGL'),(r,t,dt)=>{clock+=dt;u.time.value=clock;u.ptr.value.lerp(goal,.05);if(!calm)u.lit.value.lerp(lamp,.14);r.render(f.s,f.c);},(w,h)=>{u.view.value=w/h;});
+  const hero=$('inicio'); V.r.debug.onShaderError=()=>{hero.classList.remove('gl');hero.querySelector('img').style.visibility='';}; // si WebGL falla, queda la foto
+  hero.classList.add('gl'); hero.querySelector('img').style.visibility='hidden';
+  // Puntero: una luz de neón lo sigue y deja ondas; el clic lanza una onda grande
+  const at=e=>{const b=hero.getBoundingClientRect();return [(e.clientX-b.left)/b.width,1-(e.clientY-b.top)/b.height];};
+  hero.addEventListener('pointermove',e=>{const [x,y]=at(e);lamp.set(x,y,1);
+    if(calm){u.lit.value.copy(lamp);V.once();return;} // con movimiento reducido solo queda la luz
+    goal.set(.5-x,.5-y);const step=Math.hypot(x-lx,y-ly);if(step>.05){lx=x;ly=y;rip[k++%N].set(x,y,clock,Math.min(1,.55+step*3));}});
+  hero.addEventListener('pointerleave',()=>{lamp.z=0;goal.set(0,0);if(calm){u.lit.value.z=0;V.once();}});
+  if(calm) return;
+  hero.addEventListener('pointerdown',e=>{const [x,y]=at(e);rip[k++%N].set(x,y,clock,1.9);});
+  if(!G){u.on.value=1;return;}
+  // Encendido de tubo de neón: dos parpadeos y luz plena
+  const wait=Math.max(.15,2.05-performance.now()/1000);
+  G.fromTo('#sign',{opacity:.25},{keyframes:{opacity:[.25,.8,.3,.95,.45,1]},duration:1.3,delay:wait,ease:'none'});
+  G.timeline({delay:wait}).to(u.on,{value:.65,duration:.06}).to(u.on,{value:.12,duration:.12}).to(u.on,{value:.85,duration:.05}).to(u.on,{value:.3,duration:.18}).to(u.on,{value:1,duration:.9,ease:'power2.out'});
+  if(ST) G.fromTo(u.out_,{value:0},{value:1,ease:'none',scrollTrigger:{trigger:hero,start:'20% top',end:'bottom top',scrub:true}});
+}
+
+/* Carta: el siguiente cóctel sube como líquido dentro del marco */
+async function cartaScene(){
+  const ts=await Promise.all(DRINKS.map(d=>tex(d.img)));
+  const f=flat(`varying vec2 vUv;uniform sampler2D a,b;uniform float ra,rb,p,time,view;uniform vec3 col;
+  void main(){float amp=sin(p*3.14159);float x=vUv.x;
+    float lvl=p*1.3-.15+amp*(sin(x*7.+time*2.2)*.022+sin(x*15.-time*3.1)*.01+(fbm(vec2(x*3.,time*.6))-.5)*.09);
+    float s=vUv.y-lvl;float inn=smoothstep(.004,-.004,s);
+    vec2 bend=vec2(sin(s*42.+time*2.),cos(x*18.+time))*exp(-abs(s)*9.)*.02*amp;
+    vec3 A=texture2D(a,cover(vUv+bend*.4,view,ra,vec2(.5))).rgb,B=texture2D(b,cover(vUv+bend*1.6,view,rb,vec2(.5))).rgb;
+    B=mix(B,col*1.15,exp(s*7.)*.8*amp);
+    vec2 q=vec2(x*view,vUv.y)*16.;q.y-=time*1.6;vec2 id=floor(q);vec2 fr=fract(q)-.5;float o=h(id);float br=.08+.16*o;
+    float bub=smoothstep(br,br-.05,length(fr-vec2(h(id+9.)-.5,h(id+3.)-.5)*.75))*step(.84,o)*exp(s*3.5)*amp;B+=bub*.22;
+    vec3 c=mix(A,B,inn);c+=(col+.45)*exp(-abs(s)*170.)*.9*amp;gl_FragColor=vec4(c,1.);}`,
+  {a:{value:ts[0]},b:{value:ts[1]},ra:{value:1},rb:{value:1},p:{value:0},time:{value:0},view:{value:.667},col:{value:new T.Color()}});
+  const u=f.u, cols=DRINKS.map(d=>new T.Color(d.c).convertLinearToSRGB());
+  const V=view($('cartaGL'),(r,t)=>{
+    const v=Math.min(carta.v,DRINKS.length-1.0001),i=Math.max(0,Math.floor(v)),x=T.MathUtils.smoothstep(v-i,.14,.86);
+    u.a.value=ts[i];u.b.value=ts[i+1];u.ra.value=ts[i].ratio;u.rb.value=ts[i+1].ratio;u.p.value=x;u.time.value=t%600;u.col.value.copy(cols[i+1]);r.render(f.s,f.c);
+  },(w,h)=>{u.view.value=w/h;});
+  carta.draw=V.once; $('frame').classList.add('gl');
+}
+
+/* Mezcla: vaso 3D con líquido propio, hielo y aro de neón */
+function mixScene(){
+  const s=new T.Scene(), cam=new T.PerspectiveCamera(30,1,.1,60), g=new T.Group(); s.add(g);
+  const V=view($('mixGL'),draw,(w,h)=>{cam.aspect=w/h;const z=Math.max(11,9.6/Math.min(1,w/h));cam.position.set(0,2.8,z);cam.lookAt(0,.05,0);cam.updateProjectionMatrix();});
+  // Entorno: tubos de luz violeta y ámbar que se reflejan en el vidrio
+  const env=new T.Scene(), strip=(c,i,x,y,z,w,h)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m);};
+  env.background=new T.Color('#12061f');strip('#a63cff',9,-6,1,2,1.2,9);strip('#ffa03c',8,6,1,1,1,9);strip('#ffffff',5,2,6,4,4,1);strip('#d83cff',5,3,0,-7,2,8);strip('#fff1dc',3,-3,2,7,.7,6);
+  const pm=new T.PMREMGenerator(V.r); s.environment=pm.fromScene(env,.02).texture;
+  V.r.toneMapping=T.ACESFilmicToneMapping;
+  s.add(new T.HemisphereLight('#e9c8ff','#3a1230',1.2)); const key=new T.DirectionalLight('#ffd9a8',2.4);key.position.set(3,5,4);s.add(key);
+  const R=y=>1.12+.2*(y+1.4)/3; // radio interior según altura
+  const pts=[[0,-1.72],[1.14,-1.72],[1.2,-1.62],[1.24,-1.2],[1.47,1.62],[1.455,1.68],[1.41,1.66],[1.33,1.4],[1.13,-1.36],[1.05,-1.42],[0,-1.42]].map(p=>new T.Vector2(...p));
+  const glass=new T.Mesh(new T.LatheGeometry(pts,96),new T.MeshPhysicalMaterial({color:'#ffffff',transparent:true,opacity:.1,roughness:.02,metalness:0,envMapIntensity:5,clearcoat:1,side:T.DoubleSide,depthWrite:false}));glass.renderOrder=5;g.add(glass);
+  // Líquido: altura, dos colores y oleaje por uniformes
+  const lu={lvl:{value:.95},tilt:{value:new T.Vector2()},time:{value:0},c1:{value:new T.Color()},c2:{value:new T.Color()}};
+  const LV=`uniform float lvl,time;uniform vec2 tilt;varying vec3 vP,vN,vE;varying float vT;
+    float R(float y){return 1.09+.2*(y+1.4)/3.;}
+    void main(){vec3 p=position;vec2 dir=p.xz;float k=uv.y;float top=lvl+dot(dir,tilt)+sin(dir.x*4.+time*2.)*.012+sin(dir.y*5.-time*1.7)*.012;`;
+  const LF=`uniform vec3 c1,c2;uniform float time,lvl;varying vec3 vP,vN,vE;varying float vT;`;
+  const side=new T.Mesh(new T.CylinderGeometry(1,1,1,72,24,true),new T.ShaderMaterial({uniforms:lu,transparent:true,vertexShader:LV+`
+      vec3 q=vec3(0.);q.y=mix(-1.4,top,k);q.xz=dir*R(q.y);vP=q;vT=k;vN=normalize(normalMatrix*vec3(dir.x,-.08,dir.y));vec4 m=modelViewMatrix*vec4(q,1.);vE=normalize(-m.xyz);gl_Position=projectionMatrix*m;}`,
+    fragmentShader:NOISE+LF+`void main(){float w=fbm(vec2(atan(vP.x,vP.z)*1.4,vP.y*1.6-time*.12));vec3 c=mix(c1,c2,smoothstep(.12,.92,vT+(w-.5)*.55));
+      float f=abs(dot(normalize(vN),normalize(vE)));c=pow(c,vec3(1.35));c*=.42+.72*f;c+=c*pow(f,5.)*.35;
+      vec3 r=reflect(-vE,normalize(vN));c+=vec3(.62,.25,1.)*smoothstep(.72,.8,-r.x)*smoothstep(.98,.9,-r.x)*.22;c+=vec3(1.,.62,.25)*smoothstep(.74,.82,r.x)*smoothstep(.98,.9,r.x)*.2;
+      c+=c2*smoothstep(.95,1.,vT)*.35;gl_FragColor=vec4(c,.95);}`}));side.renderOrder=3;side.frustumCulled=false;g.add(side);
+  const top=new T.Mesh(new T.CircleGeometry(1,72,0,Math.PI*2).rotateX(-Math.PI/2),new T.ShaderMaterial({uniforms:lu,transparent:true,side:T.DoubleSide,vertexShader:LV+`
+      vec3 q=vec3(0.,top,0.);q.xz=dir*R(lvl);vP=vec3(dir,0.);vT=length(dir);vec4 m=modelViewMatrix*vec4(q,1.);gl_Position=projectionMatrix*m;vN=vec3(0.);vE=vec3(0.);}`,
+    fragmentShader:LF+`void main(){vec3 c=mix(c2*1.05,c2*.7,smoothstep(.2,.95,vT));c+=smoothstep(.93,1.,vT)*.25;gl_FragColor=vec4(c,.8);}`}));top.renderOrder=4;top.frustumCulled=false;g.add(top);
+  // Hielo
+  const iceM=new T.MeshPhysicalMaterial({color:'#ffffff',transparent:true,opacity:.5,roughness:.1,envMapIntensity:2.6,clearcoat:1,flatShading:true});
+  const ice=[[-.42,.95,.3,.62],[.42,1.02,-.05,.66],[-.12,.72,-.5,.56],[.2,.3,.5,.55]].map(([x,y,z,w],i)=>{const geo=new T.BoxGeometry(w,w,w,3,3,3),a=geo.attributes.position;for(let j=0;j<a.count;j++){const v=new T.Vector3().fromBufferAttribute(a,j),l=v.length();v.multiplyScalar(1-.16*Math.max(0,l/(w*.87)-.55));a.setXYZ(j,v.x,v.y,v.z);}geo.computeVertexNormals();
+    const m=new T.Mesh(geo,iceM);m.position.set(x,y,z);m.rotation.set(i*1.1,i*.8,i*.5);m.renderOrder=i>2?2:4.5;m.off=y-.95;g.add(m);return m;});
+  // Toque final: rodajas dibujadas y cereza
+  const slice=(rind,flesh)=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.translate(256,256);const disc=(r,f)=>{x.fillStyle=f;x.beginPath();x.arc(0,0,r,0,7);x.fill();};disc(254,rind);disc(234,'#fff3d6');
+    for(let i=0;i<9;i++){x.save();x.rotate(i*Math.PI*2/9);const gr=x.createRadialGradient(0,0,20,0,0,220);gr.addColorStop(0,'#fff0c0');gr.addColorStop(.3,flesh);gr.addColorStop(1,rind);x.fillStyle=gr;x.beginPath();x.moveTo(0,-16);x.lineTo(62,-190);x.quadraticCurveTo(0,-236,-62,-190);x.closePath();x.lineJoin='round';x.fill();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;for(let k=0;k<9;k++){const a=(k-4)*.055;x.beginPath();x.moveTo(Math.sin(a)*60,-60-k%3*20);x.lineTo(Math.sin(a)*150,-130-k%4*14);x.stroke();}x.restore();}
+    const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const m=new T.MeshStandardMaterial({map:t,roughness:.45}),e=new T.MeshStandardMaterial({color:rind,roughness:.5});
+    const o=new T.Mesh(new T.CylinderGeometry(.74,.74,.11,64),[e,m,m]);o.rotation.set(Math.PI/2,.25,0,'YXZ');const h=new T.Group();h.add(o);h.position.set(1.36,1.78,.1);h.rotation.y=-.35;return h;};
+  const cherry=new T.Group();{const red=new T.MeshPhysicalMaterial({color:'#b00b22',roughness:.12,clearcoat:1,envMapIntensity:1.6});const b=new T.Mesh(new T.SphereGeometry(.34,40,32),red);b.scale.y=.92;cherry.add(b);
+    const st=new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(new T.Vector3(0,.26,0),new T.Vector3(.05,.9,0),new T.Vector3(.5,1.35,.1)),24,.028,8),new T.MeshStandardMaterial({color:'#6d7a1f'}));cherry.add(st);cherry.position.set(.3,1.5,.55);}
+  const tops=[slice('#ff7a12','#ffab33'),slice('#7fb51a','#d2ea62'),cherry]; tops.forEach(o=>{o.traverse(m=>m.renderOrder=6);g.add(o);});
+  // Chorro y aro de luz
+  const jet=new T.Mesh(new T.CylinderGeometry(.075,.05,1,20),new T.MeshPhysicalMaterial({roughness:.05,transparent:true,opacity:.9,envMapIntensity:1.6}));jet.renderOrder=4;jet.visible=false;jet.position.x=-.3;g.add(jet);
+  const ringG=new T.TorusGeometry(2.35,.028,12,200),rc=[];for(let i=0,a=ringG.attributes.position;i<a.count;i++){const k=(a.getX(i)/2.35+1)/2;rc.push(...new T.Color('#a63cff').lerp(new T.Color('#ff9a3c'),k).multiplyScalar(2.4).toArray());}
+  ringG.setAttribute('color',new T.Float32BufferAttribute(rc,3));const ring=new T.Mesh(ringG,new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}));ring.rotation.x=-Math.PI/2;ring.position.y=-1.74;s.add(ring);
+  const floor=new T.Mesh(new T.PlaneGeometry(9,9),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:lu,vertexShader:VERT.replace('vec4(position.xy,0.,1.)','projectionMatrix*modelViewMatrix*vec4(position,1.)'),
+    fragmentShader:`varying vec2 vUv;uniform vec3 c1,c2;void main(){vec2 p=(vUv-.5)*9.;float r=length(p);vec3 n=mix(vec3(.6,.2,1.),vec3(1.,.55,.2),p.x/4.7+.5);float g=exp(-abs(r-2.35)*2.6)*.55;float k=smoothstep(2.2,.9,r);vec3 c=n*g+mix(c1,c2,.5)*k*.5;float a=clamp(g+k*.6,0.,1.)*smoothstep(4.5,3.,r);gl_FragColor=vec4(c,a);}`}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.76;s.add(floor);
+
+  let spin=0,vel=0,drag=null; const tilt=new T.Vector2(),tv=new T.Vector2();
+  function draw(r,t,dt){ lu.time.value=t%600;
+    if(!drag) vel+=((calm?0:.0022)-vel)*.03; spin+=vel; g.rotation.y=spin;
+    // resorte: el líquido se mece con el giro
+    tv.x+=(-tilt.x*60-tv.x*2.6+vel*46)*dt; tv.y+=(-tilt.y*60-tv.y*2.6)*dt; tilt.addScaledVector(tv,dt); tilt.clampScalar(-.2,.2);
+    lu.tilt.value.set(tilt.x*Math.cos(spin)-tilt.y*Math.sin(spin),tilt.x*Math.sin(spin)+tilt.y*Math.cos(spin));
+    ice.forEach((m,i)=>{m.position.y=Math.max(-1.05+i*.12,lu.lvl.value+m.off+Math.sin(t*1.3+i*2)*.02);m.rotation.y+=vel*.3;});
+    if(jet.visible){const y=lu.lvl.value;jet.scale.y=8-y;jet.position.y=y+(8-y)/2;}
+    r.render(s,cam);
+  }
+  const el=$('glass');
+  el.addEventListener('pointerdown',e=>{drag=e.clientX;el.setPointerCapture(e.pointerId);});
+  el.addEventListener('pointermove',e=>{if(drag===null)return;vel=(e.clientX-drag)*.006;drag=e.clientX;if(calm){spin+=vel;V.once();}});
+  ['pointerup','pointercancel'].forEach(n=>el.addEventListener(n,()=>drag=null));
+  const col=c=>new T.Color(c).convertLinearToSRGB();
+  function apply(first){ const m=label(), a=col(m.f.c), b=col(m.b.c).lerp(col(m.f.c),.22), ti=TOQUE.indexOf(m.t);
+    const set=()=>{lu.c1.value.copy(a);lu.c2.value.copy(b);jet.material.color.copy(new T.Color(m.b.c));};
+    tops.forEach((o,i)=>o.visible=i===ti);
+    if(first||calm||!G){set();V.once();return;}
+    if(m.b.c+m.f.c===apply.k){G.fromTo(tops[ti].scale,{x:.4,y:.4,z:.4},{x:1,y:1,z:1,duration:.6,ease:'back.out(2)'});return;} apply.k=m.b.c+m.f.c;
+    G.killTweensOf(lu.lvl);jet.visible=false;
+    G.timeline().to(lu.lvl,{value:-1.25,duration:.5,ease:'power2.in'}).add(()=>{set();jet.visible=true;}).to(lu.lvl,{value:.95,duration:1.5,ease:'power1.out'}).add(()=>{jet.visible=false;tv.set(1.1,.6);});
+  }
+  {const m=mix();apply.k=m.b.c+m.f.c;} apply(true);
+  $('mixForm').addEventListener('change',()=>apply(false));
+}
+$('mixForm').addEventListener('change',label);
+if(T){
+  heroScene().catch(e=>console.warn('portada',e)); cartaScene().catch(e=>console.warn('carta',e));
+  try{ mixScene(); }catch(e){ console.warn('mezcla',e); $('glass').hidden=true; }
+} else $('glass').hidden=true;
+document.fonts?.ready.then(()=>ST?.refresh());
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
